@@ -3,7 +3,7 @@ Privacybeleid — De Glimlachfabriek / BoonesBot
 
 Verwerkingsverantwoordelijke:
 Randy Boone
-[je adres hier invullen]
+Mandellaan 424a/004 8800 Roeselare
 boone.randy33@gmail.com
 
 Welke gegevens verzamelen we?

@@ -39,18 +39,32 @@ const MESSAGES = [
   ['Dromen Denken Doen', 'Droom het. Denk het uit. Doe vandaag de eerste stap.']
 ];
 
-function dayOfYear(d) {
-  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
-  return Math.floor((d - start) / 86400000);
+// Eén bron van waarheid met js/game.js: routedatum wisselt om 03:33
+// Europe/Brussels; 2026-12-30 = thema 0 (Hoopvolle start), cyclus van 31.
+function routeDateFor(now) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(now);
+  const p = {};
+  for (const x of parts) p[x.type] = x.value;
+  const d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
+  if (+p.hour < 3 || (+p.hour === 3 && +p.minute < 33)) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+function themeIndexFor(routeDate) {
+  const epoch = Date.parse('2026-12-30T00:00:00Z');
+  const days = Math.floor((Date.parse(routeDate + 'T00:00:00Z') - epoch) / 86400000);
+  return ((days % MESSAGES.length) + MESSAGES.length) % MESSAGES.length;
 }
 
 async function main() {
-  const now = new Date();
-  const [title, message] = MESSAGES[dayOfYear(now) % MESSAGES.length];
+  const routeDate = routeDateFor(new Date());
+  const [title, message] = MESSAGES[themeIndexFor(routeDate)];
   const out = {
     title,
     message,
-    date: now.toISOString().slice(0, 10),
+    date: routeDate,
     language: 'nl',
     share_url: SITE_URL + 'dagelijkse-hoop.html',
     share_text: `${title}: ${message} — De Glimlachfabriek`

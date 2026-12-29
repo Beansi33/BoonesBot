@@ -1,200 +1,125 @@
-// Main JS for De Glimlachfabriek (enhanced)
-const CONFIG_PATH = new URL('../config.json', document.currentScript?.src || window.location.href).href;
+// Main JS voor De Glimlachfabriek — geen tracking, geen cookies.
+// Basispad van dit script meteen vastleggen (document.currentScript is
+// alleen tijdens het uitvoeren van het script beschikbaar).
+const SCRIPT_BASE = document.currentScript?.src || window.location.href;
+const siteUrl = (rel) => new URL('../' + rel, SCRIPT_BASE).href;
 
-async function loadConfig(){
-  try {
-    const res = await fetch(CONFIG_PATH);
-    if (!res.ok) return {};
-    return await res.json();
-  } catch (e) {
-    return {};
-  }
-}
-
-function loadPlausible(){
-  if (document.getElementById('plausible-script')) return;
-  const script = document.createElement('script');
-  script.id = 'plausible-script';
-  script.defer = true;
-  script.dataset.domain = 'beansi33.github.io';
-  script.src = 'https://plausible.io/js/script.js';
-  document.head.appendChild(script);
-}
+function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* privémodus */ } }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const config = await loadConfig();
-
   const year = new Date().getFullYear();
-  for (let i = 1; i <= 7; i++) {
-    const el = document.getElementById('year' + (i === 1 ? '' : i));
-    if (el) el.textContent = year;
-  }
-  const el0 = document.getElementById('year');
-  if (el0) el0.textContent = year;
+  document.querySelectorAll('[id^="year"]').forEach((el) => { el.textContent = year; });
 
+  // Mobiel menu
   const navToggle = document.getElementById('nav-toggle');
-  if (navToggle) {
-    const mainNav = document.getElementById('main-nav');
+  const mainNav = document.getElementById('main-nav');
+  if (navToggle && mainNav) {
     navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      if (mainNav) mainNav.style.display = expanded ? 'flex' : 'block';
+      const open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
     });
+    mainNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }));
   }
 
+  // Thema (alleen functionele lokale opslag, geen cookie)
   const themeToggle = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('dgf_theme');
   const applyTheme = (theme) => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.setAttribute('data-theme', 'dark');
-      if (themeToggle) themeToggle.setAttribute('aria-pressed', 'true');
-    } else {
-      root.classList.remove('dark');
-      root.removeAttribute('data-theme');
-      if (themeToggle) themeToggle.setAttribute('aria-pressed', 'false');
-    }
+    const dark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', dark);
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(dark));
   };
-
-  if(savedTheme){
-    applyTheme(savedTheme);
-  } else {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(prefersDark ? 'dark' : 'light');
-  }
-
+  const savedTheme = storageGet('dgf_theme');
+  if (savedTheme) applyTheme(savedTheme);
+  else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      const newTheme = isDark ? 'light' : 'dark';
-      localStorage.setItem('dgf_theme', newTheme);
-      applyTheme(newTheme);
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      storageSet('dgf_theme', next);
+      applyTheme(next);
     });
   }
 
-  const cookieBanner = document.getElementById('cookie-banner');
-  const accepted = localStorage.getItem('dgf_cookies_accepted');
-  if (accepted === 'yes') {
-    loadPlausible();
-  } else if (!accepted && cookieBanner) {
-    cookieBanner.hidden = false;
-  }
-
-  const acceptBtn = document.getElementById('accept-cookies');
-  const declineBtn = document.getElementById('decline-cookies');
-  if (acceptBtn) {
-    acceptBtn.addEventListener('click', () => {
-      localStorage.setItem('dgf_cookies_accepted','yes');
-      loadPlausible();
-      if (cookieBanner) cookieBanner.hidden = true;
-    });
-  }
-  if (declineBtn) {
-    declineBtn.addEventListener('click', () => {
-      localStorage.setItem('dgf_cookies_accepted','no');
-      if (cookieBanner) cookieBanner.hidden = true;
-    });
-  }
-
-  const dailyEl = document.getElementById('daily');
-  const todayQuote = document.getElementById('today-quote');
-  const entries = [
-    { title: 'Hoopvolle start', text: 'Kies vandaag één klein ding dat je wél kunt doen. Die ene stap telt.' , tip: 'Zet een timer van 10 minuten en begin.'},
-    { title: 'Verbinding', text: 'Een kort bericht aan een vriend kan iemands dag veranderen.' , tip: 'Stuur één oprecht compliment.'},
-    { title: 'Adem', text: 'Adem driemaal diep in; voel de spanning zachtjes wegsmelten.', tip: 'Doe het nu — 3 diepe ademhalingen.'},
-    { title: 'Kleine gewoonten', text: 'Kleine gewoonten stapelen zich op tot grote veranderingen.' , tip: 'Kies één gewoonte en begin morgen.'},
-    { title: 'Dankbaarheid', text: 'Schrijf één ding op waar je dankbaar voor bent.' , tip: 'Hou het kort — één zin.'},
-    { title: 'Leren', text: 'Elke dag een klein nieuw ding leren houdt de geest fris.' , tip: 'Lees 5 minuten over iets dat je interesseert.'},
-    { title: 'Rust', text: 'Rust is productief: geef jezelf toestemming om niets te doen.' , tip: 'Neem 5 minuten stilte.'}
-  ];
-
-  let entry = entries[(new Date()).getDate() % entries.length];
-  try {
-    const dailyUrl = new URL('../_data/daily.json', document.currentScript?.src || window.location.href).href;
-    const res = await fetch(dailyUrl, { cache: 'no-store' });
-    if (res.ok) {
-      const d = await res.json();
-      if (d && d.title && d.message) entry = { title: d.title, text: d.message, tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' };
-    }
-  } catch (e) { /* fallback entries blijven werken */ }
-  if (dailyEl) {
-    const html = `
-      <article class="card">
-        <h3>${entry.title}</h3>
-        <p>${entry.text}</p>
-        <p class="muted"><strong>Tip:</strong> ${entry.tip}</p>
-      </article>
-    `;
-    dailyEl.innerHTML = html;
-  }
-  if (todayQuote) {
-    todayQuote.textContent = entry.text;
-  }
-
-  const shareText = encodeURIComponent(entry.title + ': ' + entry.text + ' — De Glimlachfabriek');
-  const shareUrl = encodeURIComponent(window.location.href);
-  const wa = document.getElementById('share-whatsapp');
-  if (wa) wa.href = 'https://wa.me/?text=' + shareText + '%20' + shareUrl;
-  const fb = document.getElementById('share-facebook');
-  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
-  const copyBtn = document.getElementById('share-copy');
-  if (copyBtn) copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(entry.title + ': ' + entry.text + ' ' + window.location.href); copyBtn.textContent = 'Gekopieerd ✓'; }
-    catch (e) { copyBtn.textContent = 'Kopiëren lukte niet'; }
-  });
-
-  window.handleContact = async function(e){
-    e.preventDefault();
-    const name = document.getElementById('name')?.value.trim();
-    const email = document.getElementById('email')?.value.trim();
-    const message = document.getElementById('message')?.value.trim();
-
-    if (!name || !email || !message) {
-      alert('Vul alstublieft alle velden in.');
-      return false;
-    }
-
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('message', message);
-
-    const formspreeId = (config.formspree_id || '').trim();
-    const isPlaceholder = !formspreeId || formspreeId === 'YOUR_FORM_ID' || formspreeId === 'YOUR_FORMSPREE_ID';
-
-    if (!isPlaceholder) {
-      const endpoint = `https://formspree.io/f/${formspreeId}`;
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
-        if (res.ok) {
-          alert('Dankjewel! Je bericht is verzonden.');
-          document.getElementById('contact-form').reset();
-          return false;
-        }
-        const payload = await res.json();
-        console.error(payload);
-        alert('Er ging iets mis bij het verzenden. Probeer later nogmaals.');
-        return false;
-      } catch (err) {
-        console.error(err);
-        alert('Er ging iets mis bij het verzenden. Probeer later nogmaals.');
-        return false;
+  // Dagelijkse Hoop + deelknoppen — NIET op de gamepagina, daar beheert
+  // game.js de deelknoppen (share-whatsapp/share-copy) zelf.
+  const isGamePage = !!document.getElementById('game-canvas');
+  if (!isGamePage) {
+    const entries = [
+      { title: 'Hoopvolle start', text: 'Kies vandaag één klein ding dat je wél kunt doen. Die ene stap telt.', tip: 'Zet een timer van 10 minuten en begin.' },
+      { title: 'Verbinding', text: 'Een kort bericht aan een vriend kan iemands dag veranderen.', tip: 'Stuur één oprecht compliment.' },
+      { title: 'Adem', text: 'Adem driemaal diep in; voel de spanning zachtjes wegsmelten.', tip: 'Doe het nu — 3 diepe ademhalingen.' },
+      { title: 'Kleine gewoonten', text: 'Kleine gewoonten stapelen zich op tot grote veranderingen.', tip: 'Kies één gewoonte en begin morgen.' },
+      { title: 'Dankbaarheid', text: 'Schrijf één ding op waar je dankbaar voor bent.', tip: 'Hou het kort — één zin.' },
+      { title: 'Leren', text: 'Elke dag een klein nieuw ding leren houdt de geest fris.', tip: 'Lees 5 minuten over iets dat je interesseert.' },
+      { title: 'Rust', text: 'Rust is productief: geef jezelf toestemming om niets te doen.', tip: 'Neem 5 minuten stilte.' }
+    ];
+    let entry = entries[new Date().getDate() % entries.length];
+    try {
+      const res = await fetch(siteUrl('_data/daily.json'), { cache: 'no-store' });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.title && d.message) entry = { title: d.title, text: d.message, tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' };
       }
+    } catch (e) { /* fallback-boodschappen blijven werken, ook offline/file:// */ }
+
+    const dailyEl = document.getElementById('daily');
+    if (dailyEl) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const h = document.createElement('h3'); h.textContent = entry.title;
+      const p = document.createElement('p'); p.textContent = entry.text;
+      const tip = document.createElement('p'); tip.className = 'muted';
+      const strong = document.createElement('strong'); strong.textContent = 'Tip: ';
+      tip.append(strong, document.createTextNode(entry.tip));
+      card.append(h, p, tip);
+      dailyEl.replaceChildren(card);
     }
+    const todayQuote = document.getElementById('today-quote');
+    if (todayQuote) todayQuote.textContent = entry.text;
 
-    const subject = encodeURIComponent('Contact via De Glimlachfabriek - ' + name);
-    const body = encodeURIComponent(message + "\n\n---\n" + name + "\n" + email);
-    window.location.href = `mailto:${config.contact_email || 'boone.randy33@gmail.com'}?subject=${subject}&body=${body}`;
-    return false;
-  };
+    const shareText = entry.title + ': ' + entry.text + ' — De Glimlachfabriek';
+    const wa = document.getElementById('share-whatsapp');
+    if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + window.location.href);
+    const fb = document.getElementById('share-facebook');
+    if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+    const copyBtn = document.getElementById('share-copy');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const original = copyBtn.textContent;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText + ' ' + window.location.href);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareText + ' ' + window.location.href;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        copyBtn.textContent = 'Gekopieerd ✓';
+      } catch (e) { copyBtn.textContent = 'Kopiëren lukte niet'; }
+      setTimeout(() => { copyBtn.textContent = original; }, 2500);
+    });
+  }
 
-  function handleFirstTab(e) {
+  // Formulieren (contact/nieuwsbrief/remix) versturen native via hun
+  // action naar Formspree; geen JS-interceptie nodig, werkt ook zonder JS.
+
+  window.addEventListener('keydown', function handleFirstTab(e) {
     if (e.key === 'Tab') {
       document.body.classList.add('user-is-tabbing');
       window.removeEventListener('keydown', handleFirstTab);
     }
-  }
-  window.addEventListener('keydown', handleFirstTab);
+  });
 });
 
+// Service worker (PWA): alleen via http(s), relatief aan de site-root
+if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(siteUrl('sw.js')).catch(() => { /* site werkt ook zonder */ });
+  });
+}

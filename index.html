@@ -78,10 +78,14 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
         <ul>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
           <li><a href="blog.html">Blog</a></li>
-          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li>
+          <li><a href="nieuws.html">Nieuws</a></li>
+          <li><a href="game.html">Game</a></li>
+          <li><a href="klassement.html">Klassement</a></li>
+          <li><a href="comedy.html">Comedy</a></li>
           <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -112,8 +116,8 @@
               <span>Rust en focus</span>
             </div>
             <div>
-              <strong>7</strong>
-              <span>hoopvolle ideeën</span>
+              <strong>31</strong>
+              <span>dagboodschappen</span>
             </div>
           </div>
         </div>
@@ -196,8 +200,9 @@
         <p>Alleen met jouw toestemming, geen spam, en uitschrijven kan altijd met één klik in elke mail.</p>
         <form action="https://formspree.io/f/mvkzeypl" method="POST">
           <input type="hidden" name="_subject" value="Nieuwsbrief-inschrijving De Glimlachfabriek" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <label for="newsletter-email">E-mailadres</label>
-          <input id="newsletter-email" type="email" name="email" required placeholder="jouw@email.be" />
+          <input id="newsletter-email" type="email" name="email" autocomplete="email" required placeholder="jouw@email.be" />
           <label><input type="checkbox" name="toestemming" value="ja" required /> Ik geef toestemming om de Dagelijkse Hoop per e-mail te ontvangen.</label>
           <button class="btn btn-primary" type="submit">Schrijf mij in</button>
         </form>

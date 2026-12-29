@@ -11,6 +11,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="canonical" href="https://beansi33.github.io/BoonesBot/remix-submit.html" />
+  <meta property="og:title" content="Remix Inzending — De Glimlachfabriek" />
+  <meta property="og:description" content="Dien je remix in voor de Remix Contest." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beansi33.github.io/BoonesBot/remix-submit.html" />
+  <meta property="og:image" content="https://beansi33.github.io/BoonesBot/icons/icon-512.png" />
+  <meta property="og:site_name" content="De Glimlachfabriek" />
+  <meta property="og:locale" content="nl_BE" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
   <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
@@ -22,9 +31,13 @@
       <div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="remix.html">Remix Contest</a></li>
+          <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
           <li><a href="blog.html">Blog</a></li>
-          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li>
+          <li><a href="nieuws.html">Nieuws</a></li>
+          <li><a href="game.html">Game</a></li>
+          <li><a href="klassement.html">Klassement</a></li>
+          <li><a href="comedy.html">Comedy</a></li>
           <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -36,28 +49,29 @@
     <section class="page-header">
       <span class="eyebrow">Inzending</span>
       <h1>Dien je remix in</h1>
-      <p class="lead">Vul onderstaand formulier in. Je kunt een uploadlink opgeven of een bestand meesturen (max 100MB). Gebruik SoundCloud/Dropbox/WeTransfer als je grotere bestanden hebt.</p>
+      <p class="lead">Vul onderstaand formulier in. Geef bij voorkeur een uploadlink op (SoundCloud, Dropbox of WeTransfer); een bestand meesturen kan ook, maar een link werkt het betrouwbaarst.</p>
     </section>
 
     <section class="card legal-card">
       <form id="remix-form" action="https://formspree.io/f/mvkzeypl" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Remix-inzending De Glimlachfabriek" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <label for="artist">Artiest / Producer</label>
-        <input id="artist" name="artist" type="text" required />
+        <input id="artist" name="artist" type="text" autocomplete="name" required />
 
         <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" required />
+        <input id="email" name="email" type="email" autocomplete="email" required />
 
         <label for="track_link">Link naar remix (SoundCloud / Dropbox / WeTransfer)</label>
         <input id="track_link" name="track_link" type="url" placeholder="https://" />
 
-        <label for="file">Upload bestand (optioneel, max 100MB)</label>
+        <label for="file">Upload bestand (optioneel)</label>
         <input id="file" name="file" type="file" accept="audio/*" />
 
         <label for="bio">Korte bio / social links</label>
         <textarea id="bio" name="bio" rows="4"></textarea>
 
-        <label for="agree">Ik ga akkoord met de regels en het wedstrijdreglement</label>
-        <input id="agree" name="agree" type="checkbox" required />
+        <label for="agree"><input id="agree" name="agree" type="checkbox" required /> Ik ga akkoord met de <a href="remix-rules.html">regels en het wedstrijdreglement</a></label>
 
         <div class="form-actions" style="margin-top:1rem;">
           <button type="submit" class="btn btn-primary">Verstuur inzending</button>

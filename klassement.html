@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Klassement — De Glimlachfabriek</title>
+  <meta name="description" content="Het vriendelijke spelersklassement van De Glimlachroute. Iedereen kan gratis meespelen en de site delen." />
+  <meta name="theme-color" content="#1f6a41" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="canonical" href="https://beansi33.github.io/BoonesBot/klassement.html" />
+  <meta property="og:title" content="Klassement — De Glimlachfabriek" />
+  <meta property="og:description" content="Het vriendelijke spelersklassement van De Glimlachroute. Iedereen kan gratis meespelen en de site delen." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beansi33.github.io/BoonesBot/klassement.html" />
+  <meta property="og:image" content="https://beansi33.github.io/BoonesBot/icons/icon-512.png" />
+  <meta property="og:site_name" content="De Glimlachfabriek" />
+  <meta property="og:locale" content="nl_BE" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="De Glimlachfabriek home">
+        <img src="icons/icon-192.svg" alt="" aria-hidden="true" width="54" height="54" class="logo" />
+        <div class="brand-text">
+          <h1>De Glimlachfabriek</h1>
+          <p class="slogan">Van tegenslag naar kracht</p>
+        </div>
+      </a>
+      <div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li>
+          <li><a href="nieuws.html">Nieuws</a></li>
+          <li><a href="game.html">Game</a></li>
+          <li><a href="comedy.html">Comedy</a></li>
+          <li><a href="klassement.html" aria-current="page">Steun ons</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud" tabindex="-1" class="container page-shell">
+    <section class="page-header">
+      <span class="eyebrow">Klassement</span>
+      <h2>Spelers van De Glimlachroute 🏆</h2>
+      <p class="lead">Iedereen kan gratis meespelen, zonder account. Wil je in het klassement staan? Kies een bijnaam — alleen je bijnaam verschijnt hier, nooit je echte naam of e-mailadres.</p>
+    </section>
+    <section class="card">
+      <h3>Deze week</h3>
+      <p>Het klassement start zodra de eerste spelers zich aanmelden. We werken het wekelijks bij, eerlijk en met de hand gecontroleerd. Geen nep-spelers, geen gekochte plaatsen.</p>
+      <ol id="ranking-list"><li>Nog geen spelers deze week — wees de eerste! ☀️</li></ol>
+    </section>
+    <section class="card">
+      <h3>Zet mij op het klassement</h3>
+      <form action="https://formspree.io/f/mvkzeypl" method="POST">
+        <input type="hidden" name="_subject" value="Klassement De Glimlachroute" />
+        <input type="hidden" name="soort" value="klassement" />
+        <p style="display:none"><label>Niet invullen <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+        <label for="nickname">Je bijnaam (zo verschijn je in het klassement)</label>
+        <input id="nickname" name="bijnaam" type="text" maxlength="30" required autocomplete="nickname" placeholder="bv. Glimlach33" />
+        <label for="badge">Badge of thema dat je voltooide</label>
+        <input id="badge" name="badge" type="text" maxlength="60" placeholder="bv. Herstel" />
+        <label><input type="checkbox" name="toestemming" required /> Ik geef toestemming om alleen mijn bijnaam in het klassement te tonen. Ik kan me altijd laten verwijderen via de contactpagina.</label>
+        <button class="btn btn-primary" type="submit">Aanmelden voor het klassement</button>
+      </form>
+      <p class="small">We vragen geen wachtwoord en geen betaalgegevens. Spelen blijft gratis voor iedereen.</p>
+    </section>
+    <section class="card">
+      <h3>Deel de site met iedereen</h3>
+      <p>Ken je iemand die een glimlach kan gebruiken? Deel De Glimlachfabriek gratis:</p>
+      <div class="game-actions">
+        <a class="btn btn-primary" href="https://wa.me/?text=Speel%20gratis%20mee%20met%20De%20Glimlachroute%20en%20lees%20de%20Dagelijkse%20Hoop%3A%20https%3A//beansi33.github.io/BoonesBot/" target="_blank" rel="noopener">Deel via WhatsApp</a>
+        <a class="btn btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbeansi33.github.io%2FBoonesBot%2F" target="_blank" rel="noopener">Deel op Facebook</a>
+        <a class="btn btn-secondary" href="game.html">Speel de game</a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="Voettekstmenu">
+        <a href="index.html">Home</a> •
+        <a href="steun-ons.html">Steun ons</a> •
+        <a href="privacybeleid.html">Privacybeleid</a> •
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="small">© <span id="year"></span> De Glimlachfabriek</p>
+    </div>
+        <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

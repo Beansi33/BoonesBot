@@ -14,23 +14,32 @@
         .btn-submit { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1em; }
         .btn-submit:hover { background: #1d4ed8; }
     </style>
+
+  <meta name="theme-color" content="#1f6a41" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
 
     <header class="site-header">
         <div class="logo-container">
             <h1>De Glimlachfabriek</h1>
         </div>
-        <nav>
+        <div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
+                <li><a href="steun-ons.html">Steun ons</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="inhoud" tabindex="-1">
         <div class="contact-container">
             <h2>🤝 Neem Contact Op</h2>
             <p>Bent u geïnteresseerd om partner of sponsor te worden van BoonesBot of De Glimlachfabriek? Vul het formulier in en we nemen zo snel mogelijk contact met u op.</p>
@@ -55,7 +64,10 @@
 
     <footer class="site-footer">
         <p>© 2026 De Glimlachfabriek — Dromen • Denken • Doen</p>
-    <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="steun-ons.html">Steun ons</a></p></footer>
+    <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="steun-ons.html">Steun ons</a></p>      <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
+  </footer>
 
   <script src="js/main.js" defer></script>
 </body>

@@ -38,3 +38,12 @@ Open `index.html` in een browser, of start een eenvoudige server:
 ```bash
 python3 -m http.server 8000
 ```
+
+## AI & samenleving + PWA (29 december 2026)
+
+- `ai-samenleving.html`: wekelijkse rubriek met hoopvolle AI-/sociale weetjes,
+  altijd met bron + datum, handmatig gecontroleerd vóór publicatie (nooit
+  automatisch ongecontroleerd nieuws).
+- PWA-basis: `manifest.json` met PNG-iconen (192/512/maskable) en `sw.js`
+  (offline-pagina `offline.html`). Pagina's laden eerst van het netwerk,
+  zodat de Dagelijkse Hoop altijd vers is.

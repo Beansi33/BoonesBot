@@ -6,8 +6,14 @@
     <title>Dagelijkse Hoop — De Glimlachfabriek</title>
   <meta name="description" content="Dagelijkse Hoop: elke dag een korte, warme boodschap van De Glimlachfabriek om te lezen en te delen." />
     <link rel="stylesheet" href="css/styles.css">
+
+  <meta name="theme-color" content="#1f6a41" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
 
     <header class="site-header">
         <div class="container header-inner">
@@ -15,12 +21,13 @@
                 <h1>De Glimlachfabriek</h1>
                 <p class="slogan">Van tegenslag naar kracht</p>
             </div>
-            <nav class="main-nav">
+            <div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav">
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="dagelijkse-hoop.html" class="active">Dagelijkse Hoop</a></li>
                     <li><a href="https://github.com/Beansi33/BoonesBot" target="_blank" rel="noopener">BoonesBot AI</a></li>
                     <li><a href="blog.html">Blog</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
           <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
                 </ul>
@@ -28,14 +35,14 @@
         </div>
     </header>
 
-    <main class="container page-shell">
+    <main id="inhoud" tabindex="-1" class="container page-shell">
         <div class="card" style="max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
             <h2>🌱 Dagelijkse Hoop & Verbinding</h2>
             <div id="daily"></div>
             <p style="color: #4b5563;">Elke dag brengen we nieuwe inspiratie om vanuit tegenslag weer pure kracht te vinden. Kleine stappen maken het grootste verschil.</p>
             <p>
-              <a id="share-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Deel via WhatsApp</a>
-              <a id="share-facebook" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Deel op Facebook</a>
+              <a id="share-whatsapp" class="btn btn-primary" href="https://wa.me/?text=Dagelijkse%20Hoop%20%E2%80%94%20De%20Glimlachfabriek%3A%20https%3A//beansi33.github.io/BoonesBot/dagelijkse-hoop.html" target="_blank" rel="noopener">Deel via WhatsApp</a>
+              <a id="share-facebook" class="btn btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbeansi33.github.io%2FBoonesBot%2Fdagelijkse-hoop.html" target="_blank" rel="noopener">Deel op Facebook</a>
               <button id="share-copy" class="btn btn-secondary" type="button">Kopieer boodschap</button>
             </p>
             <p class="small">De Glimlachfabriek is inspiratie, geen medisch of therapeutisch advies.
@@ -47,7 +54,10 @@
 
     <footer>
         <p>© 2026 De Glimlachfabriek — Dromen • Denken • Doen</p>
-    <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="steun-ons.html">Steun ons</a></p></footer>
+    <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="steun-ons.html">Steun ons</a></p>      <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
+  </footer>
 
     <script src="js/main.js" defer></script>
 </body>

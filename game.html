@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>03:33 — De Glimlachroute spelen — De Glimlachfabriek</title>
+  <meta name="description" content="Speel gratis De Glimlachroute: de dagelijkse game van De Glimlachfabriek. Dromen, Denken, Doen in 2 à 3 minuten. Geen account, geen tracking, geen aankopen." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1f6a41" />
+  <link rel="canonical" href="https://beansi33.github.io/BoonesBot/game.html" />
+  <meta property="og:title" content="03:33 — De Glimlachroute spelen — De Glimlachfabriek" />
+  <meta property="og:description" content="Speel gratis De Glimlachroute: de dagelijkse game van De Glimlachfabriek. Dromen, Denken, Doen in 2 à 3 minuten. Geen account, geen tracking, geen aankopen." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beansi33.github.io/BoonesBot/game.html" />
+  <meta property="og:image" content="https://beansi33.github.io/BoonesBot/icons/icon-512.png" />
+  <meta property="og:locale" content="nl_BE" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="De Glimlachfabriek home">
+        <img src="icons/icon-192.svg" alt="" aria-hidden="true" width="54" height="54" class="logo" />
+        <div class="brand-text">
+          <p class="brand-name">De Glimlachfabriek</p>
+          <p class="slogan">Van tegenslag naar kracht</p>
+        </div>
+      </a>
+      <div class="header-controls">
+        <button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+      <nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
+          <li><a href="nieuws.html">Nieuws</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li>
+          <li><a href="game.html" aria-current="page">Game</a></li>
+          <li><a href="comedy.html">Comedy</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="steun-ons.html">Steun ons</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud" tabindex="-1" class="container page-shell game-shell">
+    <section class="game-hero">
+      <span class="eyebrow">Game · gratis · geen account</span>
+      <h1>03:33 — De Glimlachroute</h1>
+      <p class="lead">Verzamel licht, laat de grijze wolken voorbijgaan en kies één kleine stap voor vandaag. Eén route per dag, voor iedereen dezelfde, in ongeveer 2 à 3 minuten.</p>
+    </section>
+
+    <section class="game-stage" aria-labelledby="game-heading">
+      <h2 id="game-heading" class="sr-only">Speel De Glimlachroute</h2>
+      <div class="game-topbar">
+        <span class="game-pill"><span id="route-date">Vandaag</span></span>
+        <span class="game-pill">Thema: <strong id="route-theme">…</strong></span>
+        <span class="game-pill" id="badge-count">0 van 31 badges</span>
+        <span class="game-pill" id="week-count">Deze week nog niet gespeeld</span>
+      </div>
+
+      <div id="screen-start" class="game-screen">
+        <h2 id="start-title">Speel de route van vandaag</h2>
+        <p id="route-message" class="lead"></p>
+        <p>3 rondes: <strong>Dromen</strong> (lichtjes vangen), <strong>Denken</strong> (wolken ontwijken, zonder straf) en <strong>Doen</strong> (één kleine-stapkaart kiezen). Score maximaal 333. De badge krijg je voor het voltooien, niet voor perfectie.</p>
+        <p id="start-note">De route wisselt elke dag om 03:33 Belgische tijd en past bij de Dagelijkse Hoop. Geen account, geen tracking, geen aankopen, geen nachtelijke meldingen.</p>
+        <div class="game-actions">
+          <button id="start-btn" class="btn btn-primary" type="button">Start de route</button>
+          <button id="practice-btn" class="btn btn-secondary" type="button">Eerst oefenen</button>
+        </div>
+        <p class="muted">Bediening: vinger of muis slepen, pijltjestoetsen ← →, of de knoppen onder het speelveld. Pauzeren kan altijd met de pauzeknop, spatie of Esc.</p>
+      </div>
+
+      <div id="screen-play" hidden>
+        <div class="game-hud">
+          <span class="game-pill" id="round-title">Ronde</span>
+          <span class="game-progress" id="game-progress" aria-hidden="true"></span>
+        </div>
+        <p id="round-help" class="game-note" style="margin-top:0"></p>
+        <div class="game-canvas-wrap">
+          <canvas id="game-canvas" width="720" height="960" tabindex="0" role="img" aria-label="Speelveld van De Glimlachroute. Beweeg de zon met pijltjestoetsen, vinger of muis."></canvas>
+        </div>
+        <div class="game-controls" id="game-controls">
+          <button id="btn-left" type="button" aria-label="Beweeg naar links">← Links</button>
+          <button id="pause-btn" class="game-pause" type="button" aria-pressed="false">Pauze</button>
+          <button id="btn-right" type="button" aria-label="Beweeg naar rechts">Rechts →</button>
+        </div>
+      </div>
+
+      <div id="screen-cards" class="game-screen" hidden>
+        <h2>Ronde 3 · Doen — kies je kleine stap</h2>
+        <p>Er is geen foute keuze en geen timer. Kies de stap die vandaag bij je past. Elke keuze geeft 33 punten.</p>
+        <div class="step-cards" id="step-cards"></div>
+      </div>
+
+      <div id="screen-result" class="game-screen" hidden>
+        <h2 id="result-title" tabindex="-1">Route voltooid ☀️</h2>
+        <p class="ai-meta" id="result-theme"></p>
+        <p class="lead" id="result-message"></p>
+        <p id="result-step"><strong></strong></p>
+        <p><span class="result-badge" id="result-badge"></span></p>
+        <p class="result-score" id="result-score"></p>
+        <p id="result-detail"></p>
+        <div class="game-actions">
+          <a id="share-whatsapp" class="btn btn-primary" href="https://wa.me/?text=Speel%2003%3A33%20%E2%80%94%20De%20Glimlachroute%3A%20https%3A//beansi33.github.io/BoonesBot/game.html" target="_blank" rel="noopener">Deel via WhatsApp</a>
+          <button id="share-native" class="btn btn-secondary" type="button">Deel resultaat</button>
+          <button id="share-copy" class="btn btn-secondary" type="button">Kopieer deeltekst</button>
+          <button id="share-card" class="btn btn-secondary" type="button">Resultaatkaart (afbeelding)</button>
+          <button id="again-btn" class="btn btn-secondary" type="button">Oefenen</button>
+          <button id="home-btn" class="btn btn-secondary" type="button">Naar startscherm</button>
+        </div>
+        <p class="muted">Delen gebeurt alleen als jij op een deelknop tikt. Je gekozen kleine stap staat bewust niet in de deeltekst.</p>
+      </div>
+
+      <p class="game-note">Zit je in crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij acuut gevaar: <a href="tel:112">112</a>. Deze game is geen therapie of behandeling en vervangt geen menselijk contact of professionele hulp.</p>
+      <p class="sr-only" id="game-live" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="badges-title">
+      <h2 id="badges-title">Jouw badges</h2>
+      <p>31 badges, één per Dagelijkse Hoop-thema. Ze staan alleen in deze browser op dit toestel — geen account, geen server. Wis je browsergegevens, dan verdwijnen ze. Dat is de eerlijke keerzijde van spelen zonder account.</p>
+      <div class="badge-grid" id="badge-grid"></div>
+    </section>
+
+    <section class="quote-box" aria-labelledby="settings-title">
+      <h2 id="settings-title">Instellingen en privacy</h2>
+      <div class="game-settings">
+        <label><input type="checkbox" id="set-reduced" /> Rustige modus (trager, minder beweging)</label>
+        <label><input type="checkbox" id="set-sound" /> Geluid aan (standaard uit; alleen zachte tonen, geen muziek)</label>
+        <label><input type="checkbox" id="set-arrows" /> Links/rechts-knoppen tonen onder het speelveld</label>
+      </div>
+      <p>Deze game gebruikt <strong>geen tracking, geen reclamecookies en geen scripts van derden</strong>. Badges, je laatste score en deze instellingen worden alleen lokaal in je browser bewaard (localStorage), zodat de game je voortgang kan tonen. Er wordt niets naar ons of anderen verstuurd.</p>
+      <p><button id="wipe-btn" class="btn btn-secondary" type="button">Wis mijn lokale gamegegevens</button></p>
+      <p class="muted">Geen gokmechanieken, geen lootboxes, geen betaalde kans, geen streak-straf en geen medische beloftes. De Glimlachfabriek is een persoonlijk project van GustAaf, geen vzw of geregistreerde liefdadigheid; vrijwillige steun geeft geen fiscaal attest. Spelen blijft gratis.</p>
+    </section>
+
+    <section aria-labelledby="testers-title">
+      <h2 id="testers-title">Tester worden?</h2>
+      <p>We zoeken vrijwillige testers die zelf kiezen om mee te doen (opt-in) en feedback geven over duidelijkheid, rust en plezier. We mailen niemand ongevraagd. Meld je aan via een bestaande route, dan krijg je alleen testberichten waar je zelf toestemming voor gaf.</p>
+      <p>
+        <a class="btn btn-primary" href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Reageer via Instagram @beansii33</a>
+        <a class="btn btn-secondary" href="contact.html">Via de contactpagina</a>
+        <a class="btn btn-secondary" href="dagelijkse-hoop.html">Naar de Dagelijkse Hoop</a>
+      </p>
+    </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-nav" aria-label="Voettekstmenu">
+        <a href="index.html">Home</a> •
+        <a href="dagelijkse-hoop.html">Dagelijkse Hoop</a> •
+        <a href="nieuws.html">Nieuws</a> •
+        <a href="game.html">Game</a> •
+        <a href="comedy.html">Comedy</a> •
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>© <span id="year"></span> De Glimlachfabriek — 03:33 Dromen • Denken • Doen</p>
+      <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="privacybeleid.html#cookies">Cookiebeleid</a></p>
+      <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

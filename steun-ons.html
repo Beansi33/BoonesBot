@@ -5,27 +5,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Steun ons — De Glimlachfabriek</title>
   <meta name="description" content="Steun De Glimlachfabriek en help ons een warme, hoopvolle beweging te laten groeien." />
-  <meta name="theme-color" content="#2E8B57" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1f6a41" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="De Glimlachfabriek home">
-        <img src="icons/icon-192.svg" alt="De Glimlachfabriek logo" class="logo" />
+        <img src="icons/icon-192.svg" alt="" aria-hidden="true" width="54" height="54" class="logo" />
         <div class="brand-text">
           <h1>De Glimlachfabriek</h1>
           <p class="slogan">Van tegenslag naar kracht</p>
         </div>
       </a>
-      <nav class="main-nav" aria-label="Hoofdmenu">
+      <div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
           <li><a href="blog.html">Blog</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
           <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -33,7 +36,7 @@
     </div>
   </header>
 
-  <main class="container page-shell">
+  <main id="inhoud" tabindex="-1" class="container page-shell">
     <section class="page-header">
       <span class="eyebrow">Steun ons</span>
       <h2>Help bouwen aan een hoopvolle beweging</h2>
@@ -80,6 +83,9 @@
       </nav>
       <p class="small">© <span id="year"></span> De Glimlachfabriek</p>
     </div>
+        <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
   </footer>
 
   <script src="js/main.js" defer></script>

@@ -6,17 +6,24 @@
 <title>Privacybeleid - De Glimlachfabriek / BoonesBot</title>
   <meta name="description" content="Privacy- en cookiebeleid van De Glimlachfabriek / BoonesBot." />
 <link rel="stylesheet" href="css/styles.css" />
+
+  <meta name="theme-color" content="#1f6a41" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="index.html"><img src="icons/icon-192.svg" alt="De Glimlachfabriek logo" class="logo" /><div class="brand-text"><h1>De Glimlachfabriek</h1><p class="slogan">Van tegenslag naar kracht</p></div></a>
-<nav class="main-nav" aria-label="Hoofdmenu"><ul>
+<a class="brand" href="index.html"><img src="icons/icon-192.svg" alt="" aria-hidden="true" width="54" height="54" class="logo" /><div class="brand-text"><p class="brand-name">De Glimlachfabriek</p><p class="slogan">Van tegenslag naar kracht</p></div></a>
+<div class="header-controls"><button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button><button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button></div><nav id="main-nav" class="main-nav" aria-label="Hoofdmenu"><ul>
 <li><a href="index.html">Home</a></li><li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
-<li><a href="blog.html">Blog</a></li><li><a href="steun-ons.html">Steun ons</a></li>
+<li><a href="blog.html">Blog</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li><li><a href="steun-ons.html">Steun ons</a></li>
 <li><a href="contact.html">Contact</a></li></ul></nav></div></header>
-<main class="container page-shell"><article class="legal-card">
+<main id="inhoud" tabindex="-1" class="container page-shell"><article class="legal-card">
 <h1>Privacybeleid - De Glimlachfabriek / BoonesBot</h1>
-<p><strong>Laatste update:</strong> 26 november 2026</p>
+<p><strong>Laatste update:</strong> 29 december 2026</p>
 
 <h2>Verwerkingsverantwoordelijke</h2>
 <p>
@@ -27,7 +34,7 @@ Randy Boone — De Glimlachfabriek / BoonesBot<br>Roeselare, België<br>
 <h2>Welke gegevens verzamelen we?</h2>
 <ul>
 <li>Als je het contact- of Remix-formulier invult: je naam, e-mailadres en je bericht / inzending.</li>
-<li>Als je de site bezoekt: anonieme, technische gegevens zoals welke pagina je bekeek (zie cookiebeleid).</li>
+<li>Als je de site bezoekt: geen bezoekgegevens: we volgen niet welke pagina's je bekeek (zie cookiebeleid).</li>
 <li>We verzamelen geen gevoelige gegevens (gezondheid, bankgegevens, wachtwoorden).</li>
 </ul>
 
@@ -35,14 +42,12 @@ Randy Boone — De Glimlachfabriek / BoonesBot<br>Roeselare, België<br>
 <ul>
 <li>Om je bericht te beantwoorden: uitvoering van een verzoek van jou.</li>
 <li>Om de Remix Contest te organiseren: jouw toestemming bij het verzenden.</li>
-<li>Om de site te verbeteren: gerechtvaardigd belang (anonieme statistieken).</li>
 </ul>
 
 <h2>Hoe lang bewaren we het?</h2>
 <ul>
 <li>Formulierberichten: maximaal 12 maanden, daarna verwijderen we ze.</li>
 <li>Remix-inzendingen: tot einde wedstrijd + 3 maanden, daarna verwijderen we ze.</li>
-<li>Cookiegegevens: zie cookiebeleid.</li>
 </ul>
 
 <h2>Met wie delen we het?</h2>
@@ -54,8 +59,11 @@ Randy Boone — De Glimlachfabriek / BoonesBot<br>Roeselare, België<br>
 <p>Ben je niet tevreden over hoe we met je gegevens omgaan? Dan heb je het recht om een klacht in te dienen bij de Gegevensbeschermingsautoriteit (GBA), Drukpersstraat 35, 1000 Brussel — <a href="https://www.gegevensbeschermingsautoriteit.be">www.gegevensbeschermingsautoriteit.be</a>.</p>
 
 <h2 id="cookies">Cookiebeleid</h2>
-<p>Deze site gebruikt enkel functionele cookies die nodig zijn om de site goed te laten werken (bijvoorbeeld om te onthouden dat je het cookiebericht al hebt gezien, en voor je thema-voorkeur). Pas na jouw toestemming via de cookiebanner activeren we Plausible-statistieken; dit zijn anonieme, geaggregeerde bezoekcijfers zonder individuele tracking of cookies van derden. Je kan je toestemming op elk moment intrekken door de opgeslagen voorkeur in je browser te wissen.</p>
+<p>Deze site plaatst <strong>geen cookies</strong> en gebruikt geen tracking, geen reclamecookies en geen statistiek-scripts van derden; een cookiebanner is daarom niet nodig. Alleen functionele lokale opslag in je browser (localStorage: je thema-voorkeur en, in de game De Glimlachroute, je badges, laatste score en spelinstellingen) blijft op je eigen toestel en wordt niet naar ons verstuurd. Je kan die op elk moment wissen via de wisknop in de game of door je browsergegevens te wissen.</p>
 
-<p><a href="index.html">Terug naar homepage</a></p></article></main><footer class="site-footer"><div class="container footer-inner"><p>© <span id="year"></span> De Glimlachfabriek — 03:33 Dromen • Denken • Doen</p></div></footer><script src="js/main.js" defer></script>
+<p><a href="index.html">Terug naar homepage</a></p></article></main><footer class="site-footer"><div class="container footer-inner"><p>© <span id="year"></span> De Glimlachfabriek — 03:33 Dromen • Denken • Doen</p></div>      <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
+  </footer><script src="js/main.js" defer></script>
 </body>
 </html>

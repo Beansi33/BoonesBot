@@ -8,21 +8,21 @@
   <meta name="keywords" content="de glimlachfabriek, inspiratie, hoop, positieve verhalen, AI tips, mentale gezondheid, veerkracht, motivatie, blog" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="De Glimlachfabriek" />
-  <meta name="theme-color" content="#2E8B57" />
+  <meta name="theme-color" content="#1f6a41" />
   <link rel="canonical" href="https://beansi33.github.io/BoonesBot/" />
 
   <meta property="og:title" content="De Glimlachfabriek" />
   <meta property="og:description" content="Dagelijkse inspiratie en praktische hulp — Van tegenslag naar kracht." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://beansi33.github.io/BoonesBot/" />
-  <meta property="og:image" content="icons/icon-192.svg" />
+  <meta property="og:image" content="https://beansi33.github.io/BoonesBot/icons/icon-512.png" />
   <meta property="og:site_name" content="De Glimlachfabriek" />
   <meta property="og:locale" content="nl_NL" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="De Glimlachfabriek" />
   <meta name="twitter:description" content="Dagelijkse inspiratie en praktische hulp — Van tegenslag naar kracht." />
-  <meta name="twitter:image" content="icons/icon-192.svg" />
+  <meta name="twitter:image" content="https://beansi33.github.io/BoonesBot/icons/icon-512.png" />
 
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
       "name": "De Glimlachfabriek",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://beansi33.github.io/BoonesBot/icons/icon-192.svg"
+        "url": "https://beansi33.github.io/BoonesBot/icons/icon-512.png"
       }
     }
   }
@@ -48,19 +48,23 @@
     "@type": "Organization",
     "name": "De Glimlachfabriek",
     "url": "https://beansi33.github.io/BoonesBot/",
-    "logo": "https://beansi33.github.io/BoonesBot/icons/icon-192.svg",
-    "sameAs": []
+    "logo": "https://beansi33.github.io/BoonesBot/icons/icon-512.png",
+    "sameAs": ["https://www.instagram.com/beansii33/", "https://ko-fi.com/boonrandy"]
   }
   </script>
 
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 </head>
 <body>
+  <a class="skip-link" href="#inhoud">Direct naar inhoud</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="De Glimlachfabriek home">
-        <img src="icons/icon-192.svg" alt="De Glimlachfabriek logo" class="logo" />
+        <img src="icons/icon-192.svg" alt="" aria-hidden="true" width="54" height="54" class="logo" />
         <div class="brand-text">
           <h1>De Glimlachfabriek</h1>
           <p class="slogan">Van tegenslag naar kracht. Van een idee naar een beweging. Van één glimlach naar duizenden.</p>
@@ -68,8 +72,8 @@
       </a>
 
       <div class="header-controls">
-        <button id="theme-toggle" class="nav-toggle" aria-pressed="false" title="Wissel thema">🌓</button>
-        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <button id="theme-toggle" class="nav-toggle" type="button" aria-pressed="false" aria-label="Wissel thema" title="Wissel thema">🌓</button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       </div>
 
       <nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
@@ -77,6 +81,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
           <li><a href="blog.html">Blog</a></li>
+          <li><a href="ai-samenleving.html">AI &amp; samenleving</a></li><li><a href="nieuws.html">Nieuws</a></li><li><a href="game.html">Game</a></li><li><a href="comedy.html">Comedy</a></li>
           <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -84,7 +89,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="inhoud" tabindex="-1">
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -93,6 +98,8 @@
           <p class="lead">Kleine stappen, groot verschil. Elke dag nieuwe inspiratie, echte verhalen en praktische hoop voor het leven dat je leeft.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="dagelijkse-hoop.html">Bekijk de Dagelijkse Hoop</a>
+            <a class="btn btn-secondary" href="ai-samenleving.html">AI &amp; samenleving</a>
+            <a class="btn btn-secondary" href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Volg op Instagram</a>
           </div>
         </div>
 
@@ -156,9 +163,29 @@
         <blockquote id="today-quote">“Hoop is niet de afwezigheid van moeite; het is het vermogen om de moeilijkheid te zien en toch vooruit te gaan.”</blockquote>
         <p class="muted">Kijk op de Dagelijkse Hoop-pagina voor meer.</p>
         <p>
-          <a id="share-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Deel via WhatsApp</a>
+          <a id="share-whatsapp" class="btn btn-primary" href="https://wa.me/?text=Dagelijkse%20Hoop%20%E2%80%94%20De%20Glimlachfabriek%3A%20https%3A//beansi33.github.io/BoonesBot/dagelijkse-hoop.html" target="_blank" rel="noopener">Deel via WhatsApp</a>
           <button id="share-copy" class="btn btn-secondary" type="button">Kopieer boodschap</button>
           <a class="btn btn-secondary" href="steun-ons.html">Steun ons</a>
+        </p>
+      </div>
+    </section>
+    <section class="container spotlight" aria-labelledby="ai-teaser-titel">
+      <div class="spotlight-text">
+        <span class="section-tag">Nieuw: AI &amp; samenleving</span>
+        <h3 id="ai-teaser-titel">Hoopvolle AI-weetjes, met bron erbij</h3>
+        <p>Elke week verzamelen we korte, controleerbare voorbeelden van hoe AI mensen helpt: toegankelijkheid, verbinding en minder verspilling. Altijd met bron en datum, nooit als medisch advies.</p>
+        <p><a class="btn btn-light" href="ai-samenleving.html">Lees de weetjes</a></p>
+      </div>
+    </section>
+    <section class="container spotlight" aria-labelledby="v1-teaser-titel">
+      <div class="spotlight-text">
+        <span class="section-tag">Nieuw bij De Glimlachfabriek</span>
+        <h3 id="v1-teaser-titel">Nieuws, game en comedy</h3>
+        <p><strong>Glimlach Nieuws 03:33</strong> brengt wekelijks hoopvol nieuws over AI &amp; samenleving, altijd met bron — apart van de Dagelijkse Hoop. <strong>03:33 — De Glimlachroute</strong> is onze gratis dagelijkse game: lichtjes vangen, wolken ontwijken en één kleine stap kiezen — nu speelbaar, zonder account of tracking. En <strong>33 seconden glimlach</strong> wordt een warme comedywedstrijd: gratis meedoen, een jury kiest, data volgen na goedkeuring van het reglement.</p>
+        <p>
+          <a class="btn btn-light" href="nieuws.html">Lees Glimlach Nieuws</a>
+          <a class="btn btn-light" href="game.html">Speel de game</a>
+          <a class="btn btn-light" href="comedy.html">Over de comedywedstrijd</a>
         </p>
       </div>
     </section>
@@ -189,15 +216,11 @@
       <p>© <span id="year"></span> De Glimlachfabriek — 03:33 Dromen • Denken • Doen</p>
       <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="privacybeleid.html#cookies">Cookiebeleid</a></p>
     </div>
+        <p class="footer-social"><a href="https://www.instagram.com/beansii33/" target="_blank" rel="noopener">Instagram @beansii33</a> • <a href="https://ko-fi.com/boonrandy" target="_blank" rel="noopener">Steun via Ko-fi</a> • <a href="ai-samenleving.html">AI &amp; samenleving</a> • <a href="nieuws.html">Nieuws</a> • <a href="game.html">Game</a> • <a href="comedy.html">Comedy</a></p>
+      <p class="footer-crisis">In crisis? Bel gratis <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of <a href="tel:106">Tele-Onthaal 106</a>. Bij nood: <a href="tel:112">112</a>.</p>
+      <p class="small">De Glimlachfabriek is een persoonlijk project, geen vzw of geregistreerde liefdadigheid; steun geeft geen fiscaal attest.</p>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" role="region" aria-live="polite" hidden>
-    <p>We gebruiken functionele cookies om deze site goed te laten werken. Door te accepteren help je ons. <a href="privacybeleid.html#cookies">Lees ons cookiebeleid</a>.</p>
-    <div class="cookie-actions">
-      <button id="accept-cookies" class="btn btn-primary">Accepteer</button>
-      <button id="decline-cookies" class="btn btn-secondary">Weigeren</button>
-    </div>
-  </div>
 
   <script src="js/main.js" defer></script>
 </body>

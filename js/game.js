@@ -148,13 +148,11 @@
       $('route-date').textContent = fmtDate(route.date);
       $('route-theme').textContent = route.theme;
       $('route-message').textContent = '“' + route.message + '”';
-      $('badge-count').textContent = Object.keys(state.badges).length + ' van 31 badges';
-      $('week-count').textContent = 'Deze week op ' + weekCount() + (weekCount() === 1 ? ' dag' : ' dagen') + ' gespeeld';
       var done = state.lastResult && state.lastResult.date === route.date;
       $('start-title').textContent = done ? 'Je route van vandaag is voltooid' : 'Speel de route van vandaag';
       $('start-btn').textContent = done ? 'Oefenen (telt niet mee)' : 'Start de route';
       if (done) {
-        $('start-note').textContent = 'Score van vandaag: ' + state.lastResult.score + '/333 · Badge: ' + route.badge + '. Morgen vanaf 03:33 staat een nieuwe route klaar. Oefenen kan altijd, zonder extra beloning.';
+        $('start-note').textContent = 'Badge van vandaag: ' + route.badge + '. Morgen vanaf 03:33 staat een nieuwe route klaar. Iedereen kan altijd gratis meespelen.';
       }
       renderBadges();
     }
@@ -166,7 +164,7 @@
         cell.className = 'badge-cell' + (b ? '' : ' locked');
         cell.innerHTML = '<span class="badge-icon" aria-hidden="true">' + (b ? '☀️' : '○') + '</span><strong></strong><small></small>';
         cell.querySelector('strong').textContent = t[2];
-        cell.querySelector('small').textContent = b ? (t[0] + ' · ' + b.date + (b.count > 1 ? ' · ' + b.count + '×' : '')) : t[0] + ' · komt nog';
+        cell.querySelector('small').textContent = b ? (t[0] + ' · ' + b.date + '') : t[0] + ' · komt nog';
         grid.appendChild(cell);
       });
     }
@@ -356,18 +354,17 @@
       $('result-message').textContent = '“' + r.message + '”';
       $('result-step').textContent = 'Jouw kleine stap: ' + r.step;
       $('result-badge').textContent = '☀️ Badge: ' + r.badge + (practice ? ' (oefenroute)' : '');
-      $('result-score').textContent = r.score + ' / 333';
-      $('result-detail').textContent = r.lightsCaught + ' lichtjes gevangen · ' + r.cloudsAvoided + ' wolken voorbij · kleine stap gekozen. De badge is voor het voltooien, niet voor perfectie.';
+      $('result-detail').textContent = 'Kleine stap gekozen. De badge is voor het voltooien, niet voor perfectie. Iedereen kan gratis meespelen.';
       var share = shareText(r);
       $('share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(share);
       show('screen-result');
       renderMeta();
-      announce('Route voltooid. Score ' + r.score + ' van 333. Badge ' + r.badge + '.');
+      announce('Route voltooid. Badge ' + r.badge + '.');
       beep(784);
       $('result-title').focus({ preventScroll: true });
     }
     function shareText(r) {
-      return '03:33 — De Glimlachroute ☀️\nVandaag: ' + r.theme + ' — ' + r.score + '/333\n☀️ ' + r.lightsCaught + ' lichtjes · ☁️ ' + r.cloudsAvoided + ' wolken voorbij · 🌱 stap gekozen\n“' + r.message + '”\nSpeel gratis mee: ' + GAME_URL + '\n#DagelijkseHoop #DeGlimlachfabriek #Project0333';
+      return '03:33 — De Glimlachroute ☀️\nVandaag: ' + r.theme + '\n🌱 kleine stap gekozen\n“' + r.message + '”\nSpeel gratis mee, iedereen welkom: ' + GAME_URL + '\n#DagelijkseHoop #DeGlimlachfabriek #Project0333';
     }
     function resultCardBlob(cb) {
       var c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
@@ -381,9 +378,9 @@
       g.fillText('De Glimlachroute', 540, 245);
       g.font = '700 44px system-ui, sans-serif'; g.fillText('Vandaag: ' + r.theme, 540, 345);
       g.font = '900 150px system-ui, sans-serif'; g.fillStyle = '#ffd54f';
-      g.fillText(r.score + '/333', 540, 540);
+      g.fillText('☀️', 540, 540);
       g.fillStyle = '#fff'; g.font = '500 40px system-ui, sans-serif';
-      g.fillText(r.lightsCaught + ' lichtjes · ' + r.cloudsAvoided + ' wolken voorbij', 540, 635);
+      g.fillText('Route voltooid — iedereen kan meespelen', 540, 635);
       g.font = 'italic 500 38px system-ui, sans-serif';
       wrapText(g, '“' + r.message + '”', 540, 730, 880, 52);
       g.font = '700 36px system-ui, sans-serif'; g.fillStyle = '#ffd54f';
@@ -471,7 +468,7 @@
       $('set-' + k).addEventListener('change', function (e) { state.settings[k] = e.target.checked; saveState(state); syncSettings(); });
     });
     $('wipe-btn').addEventListener('click', function () {
-      if (!window.confirm('Al je lokale badges, scores en instellingen van De Glimlachroute wissen? Dit kan niet ongedaan worden gemaakt.')) return;
+      if (!window.confirm('Al je lokale badges en instellingen van De Glimlachroute wissen? Dit kan niet ongedaan worden gemaakt.')) return;
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state = loadState(); state.settings = { reduced: !!reducedDefault, sound: false, arrows: true };
       route = buildRoute(routeDateFor(new Date()));

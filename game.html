@@ -63,14 +63,12 @@
       <div class="game-topbar">
         <span class="game-pill"><span id="route-date">Vandaag</span></span>
         <span class="game-pill">Thema: <strong id="route-theme">…</strong></span>
-        <span class="game-pill" id="badge-count">0 van 31 badges</span>
-        <span class="game-pill" id="week-count">Deze week nog niet gespeeld</span>
       </div>
 
       <div id="screen-start" class="game-screen">
         <h2 id="start-title">Speel de route van vandaag</h2>
         <p id="route-message" class="lead"></p>
-        <p>3 rondes: <strong>Dromen</strong> (lichtjes vangen), <strong>Denken</strong> (wolken ontwijken, zonder straf) en <strong>Doen</strong> (één kleine-stapkaart kiezen). Score maximaal 333. De badge krijg je voor het voltooien, niet voor perfectie.</p>
+        <p>3 rondes: <strong>Dromen</strong> (lichtjes vangen), <strong>Denken</strong> (wolken ontwijken, zonder straf) en <strong>Doen</strong> (één kleine-stapkaart kiezen). Iedereen kan gratis meespelen, zonder account en zonder teller. De badge krijg je voor het voltooien, niet voor perfectie.</p>
         <p id="start-note">De route wisselt elke dag om 03:33 Belgische tijd en past bij de Dagelijkse Hoop. Geen account, geen tracking, geen aankopen, geen nachtelijke meldingen.</p>
         <div class="game-actions">
           <button id="start-btn" class="btn btn-primary" type="button">Start de route</button>
@@ -97,7 +95,7 @@
 
       <div id="screen-cards" class="game-screen" hidden>
         <h2>Ronde 3 · Doen — kies je kleine stap</h2>
-        <p>Er is geen foute keuze en geen timer. Kies de stap die vandaag bij je past. Elke keuze geeft 33 punten.</p>
+        <p>Er is geen foute keuze en geen timer. Kies de stap die vandaag bij je past.</p>
         <div class="step-cards" id="step-cards"></div>
       </div>
 
@@ -107,7 +105,6 @@
         <p class="lead" id="result-message"></p>
         <p id="result-step"><strong></strong></p>
         <p><span class="result-badge" id="result-badge"></span></p>
-        <p class="result-score" id="result-score"></p>
         <p id="result-detail"></p>
         <div class="game-actions">
           <a id="share-whatsapp" class="btn btn-primary" href="https://wa.me/?text=Speel%2003%3A33%20%E2%80%94%20De%20Glimlachroute%3A%20https%3A//beansi33.github.io/BoonesBot/game.html" target="_blank" rel="noopener">Deel via WhatsApp</a>
@@ -137,7 +134,7 @@
         <label><input type="checkbox" id="set-sound" /> Geluid aan (standaard uit; alleen zachte tonen, geen muziek)</label>
         <label><input type="checkbox" id="set-arrows" /> Links/rechts-knoppen tonen onder het speelveld</label>
       </div>
-      <p>Deze game gebruikt <strong>geen tracking, geen reclamecookies en geen scripts van derden</strong>. Badges, je laatste score en deze instellingen worden alleen lokaal in je browser bewaard (localStorage), zodat de game je voortgang kan tonen. Er wordt niets naar ons of anderen verstuurd.</p>
+      <p>Deze game gebruikt <strong>geen tracking, geen reclamecookies en geen scripts van derden</strong>. Badges en deze instellingen worden alleen lokaal in je browser bewaard (localStorage). Er is geen voortgangsteller en geen score. Er wordt niets naar ons of anderen verstuurd.</p>
       <p><button id="wipe-btn" class="btn btn-secondary" type="button">Wis mijn lokale gamegegevens</button></p>
       <p class="muted">Geen gokmechanieken, geen lootboxes, geen betaalde kans, geen streak-straf en geen medische beloftes. De Glimlachfabriek is een persoonlijk project van GustAaf, geen vzw of geregistreerde liefdadigheid; vrijwillige steun geeft geen fiscaal attest. Spelen blijft gratis.</p>
     </section>

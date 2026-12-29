@@ -2,8 +2,12 @@ name: Dagelijkse rotatie (terugvaloptie)
 
 on:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '33 2 * * *'  # 03:33 Belgische wintertijd (UTC+1); in de zomer 04:33
   workflow_dispatch:
+
+concurrency:
+  group: daily-rotation
+  cancel-in-progress: false
 
 permissions:
   contents: write

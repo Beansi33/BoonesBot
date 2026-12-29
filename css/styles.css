@@ -615,3 +615,31 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   .skip-link { transition: none; }
 }
+
+/* ── Audit 30 dec 2026: contrast, dark mode, mobiel, formulieren ── */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+.btn-primary, .spotlight-text, .site-footer { color: #fff; }
+.spotlight-text .btn-primary { background: #fff; color: var(--donkergroen); }
+:focus-visible { outline: 3px solid var(--donkergroen); box-shadow: 0 0 0 5px rgba(255,213,79,.85); }
+:root.dark :focus-visible, :root[data-theme="dark"] :focus-visible { outline-color: #ffd54f; box-shadow: 0 0 0 5px rgba(31,106,65,.9); }
+:root.dark .btn-secondary, :root[data-theme="dark"] .btn-secondary { color: #9fe3bb; border-color: rgba(159,227,187,.45); }
+:root.dark .btn-submit, :root[data-theme="dark"] .btn-submit { color: #fff; }
+.site-footer { text-align: center; }
+.site-footer > .small, .footer-social, .footer-crisis { max-width: min(92%, var(--max-width)); margin-inline: auto; }
+.footer-crisis { margin-block: .6rem; }
+.daily-card { max-width: 640px; margin: 2.5rem auto; padding: 2rem; }
+input[type="checkbox"], input[type="file"] { width: auto; accent-color: var(--donkergroen); }
+input[type="file"] { max-width: 100%; }
+label { overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .main-nav ul { gap: .35rem; }
+  .main-nav a { padding-inline: .5rem; font-size: .95rem; }
+}
+@media (max-width: 520px) {
+  .daily-card { padding: 1.25rem; margin-block: 1rem; }
+  .hero-copy h2 { font-size: clamp(2rem, 11vw, 2.5rem); }
+  .footer-crisis { text-align: left; }
+}
+
+.brand-text { display: flex; flex-direction: column; }

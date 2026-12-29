@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dagelijkse Hoop — De Glimlachfabriek</title>
+  <meta name="description" content="Dagelijkse Hoop: elke dag een korte, warme boodschap van De Glimlachfabriek om te lezen en te delen." />
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,8 +19,10 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="dagelijkse-hoop.html" class="active">Dagelijkse Hoop</a></li>
-                    <li><a href="https://github.com/deglimlachfabriek/Beanbot-" target="_blank" rel="noopener">BoonesBot AI</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="https://github.com/Beansi33/BoonesBot" target="_blank" rel="noopener">BoonesBot AI</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+          <li><a href="steun-ons.html">Steun ons</a></li>
+          <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -28,16 +31,24 @@
     <main class="container page-shell">
         <div class="card" style="max-width: 600px; margin: 40px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
             <h2>🌱 Dagelijkse Hoop & Verbinding</h2>
-            <blockquote style="font-size: 1.4em; font-style: italic; border-left: 4px solid #2563eb; padding-left: 15px; margin: 20px 0; color: #1f2937;">
-                “Een kort bericht aan een vriend kan iemands dag volledig veranderen.”
-            </blockquote>
+            <div id="daily"></div>
             <p style="color: #4b5563;">Elke dag brengen we nieuwe inspiratie om vanuit tegenslag weer pure kracht te vinden. Kleine stappen maken het grootste verschil.</p>
+            <p>
+              <a id="share-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Deel via WhatsApp</a>
+              <a id="share-facebook" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Deel op Facebook</a>
+              <button id="share-copy" class="btn btn-secondary" type="button">Kopieer boodschap</button>
+            </p>
+            <p class="small">De Glimlachfabriek is inspiratie, geen medisch of therapeutisch advies.
+            Zit je in crisis of denk je aan zelfdoding? Bel gratis en anoniem de
+            <a href="tel:1813">Zelfmoordlijn 1813</a> (24/7) of
+            <a href="tel:106">Tele-Onthaal 106</a>.</p>
         </div>
     </main>
 
     <footer>
         <p>© 2026 De Glimlachfabriek — Dromen • Denken • Doen</p>
-    </footer>
+    <p class="small"><a href="privacybeleid.html">Privacybeleid</a> • <a href="steun-ons.html">Steun ons</a></p></footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 </html>

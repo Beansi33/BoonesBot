@@ -9,12 +9,12 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="De Glimlachfabriek" />
   <meta name="theme-color" content="#2E8B57" />
-  <link rel="canonical" href="https://deglimlachfabriek.github.io/" />
+  <link rel="canonical" href="https://beansi33.github.io/BoonesBot/" />
 
   <meta property="og:title" content="De Glimlachfabriek" />
   <meta property="og:description" content="Dagelijkse inspiratie en praktische hulp — Van tegenslag naar kracht." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://deglimlachfabriek.github.io/" />
+  <meta property="og:url" content="https://beansi33.github.io/BoonesBot/" />
   <meta property="og:image" content="icons/icon-192.svg" />
   <meta property="og:site_name" content="De Glimlachfabriek" />
   <meta property="og:locale" content="nl_NL" />
@@ -29,14 +29,14 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "De Glimlachfabriek",
-    "url": "https://deglimlachfabriek.github.io/",
+    "url": "https://beansi33.github.io/BoonesBot/",
     "description": "Dagelijkse inspiratie, positieve verhalen, praktische tips en hoopvolle AI-toepassingen.",
     "publisher": {
       "@type": "Organization",
       "name": "De Glimlachfabriek",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://deglimlachfabriek.github.io/icons/icon-192.svg"
+        "url": "https://beansi33.github.io/BoonesBot/icons/icon-192.svg"
       }
     }
   }
@@ -47,8 +47,8 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "De Glimlachfabriek",
-    "url": "https://deglimlachfabriek.github.io/",
-    "logo": "https://deglimlachfabriek.github.io/icons/icon-192.svg",
+    "url": "https://beansi33.github.io/BoonesBot/",
+    "logo": "https://beansi33.github.io/BoonesBot/icons/icon-192.svg",
     "sameAs": []
   }
   </script>
@@ -59,7 +59,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="De Glimlachfabriek home">
+      <a class="brand" href="index.html" aria-label="De Glimlachfabriek home">
         <img src="icons/icon-192.svg" alt="De Glimlachfabriek logo" class="logo" />
         <div class="brand-text">
           <h1>De Glimlachfabriek</h1>
@@ -74,9 +74,10 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Hoofdmenu">
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="dagelijkse-hoop.html">Dagelijkse Hoop</a></li>
           <li><a href="blog.html">Blog</a></li>
+          <li><a href="steun-ons.html">Steun ons</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -154,6 +155,25 @@
         <h3>Vandaag’s korte gedachte</h3>
         <blockquote id="today-quote">“Hoop is niet de afwezigheid van moeite; het is het vermogen om de moeilijkheid te zien en toch vooruit te gaan.”</blockquote>
         <p class="muted">Kijk op de Dagelijkse Hoop-pagina voor meer.</p>
+        <p>
+          <a id="share-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Deel via WhatsApp</a>
+          <button id="share-copy" class="btn btn-secondary" type="button">Kopieer boodschap</button>
+          <a class="btn btn-secondary" href="steun-ons.html">Steun ons</a>
+        </p>
+      </div>
+    </section>
+    <section class="container spotlight">
+      <div class="spotlight-text">
+        <span class="section-tag">Blijf verbonden</span>
+        <h3>Ontvang de Dagelijkse Hoop in je mailbox</h3>
+        <p>Alleen met jouw toestemming, geen spam, en uitschrijven kan altijd met één klik in elke mail.</p>
+        <form action="https://formspree.io/f/mvkzeypl" method="POST">
+          <input type="hidden" name="_subject" value="Nieuwsbrief-inschrijving De Glimlachfabriek" />
+          <label for="newsletter-email">E-mailadres</label>
+          <input id="newsletter-email" type="email" name="email" required placeholder="jouw@email.be" />
+          <label><input type="checkbox" name="toestemming" value="ja" required /> Ik geef toestemming om de Dagelijkse Hoop per e-mail te ontvangen.</label>
+          <button class="btn btn-primary" type="submit">Schrijf mij in</button>
+        </form>
       </div>
     </section>
   </main>
@@ -161,7 +181,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav class="footer-nav" aria-label="Voettekstmenu">
-        <a href="/">Home</a> •
+        <a href="index.html">Home</a> •
         <a href="dagelijkse-hoop.html">Dagelijkse Hoop</a> •
         <a href="blog.html">Blog</a> •
         <a href="contact.html">Contact</a>

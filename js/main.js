@@ -1,5 +1,5 @@
 // Main JS for De Glimlachfabriek (enhanced)
-const CONFIG_PATH = '/config.json';
+const CONFIG_PATH = new URL('../config.json', document.currentScript?.src || window.location.href).href;
 
 async function loadConfig(){
   try {
@@ -16,7 +16,7 @@ function loadPlausible(){
   const script = document.createElement('script');
   script.id = 'plausible-script';
   script.defer = true;
-  script.dataset.domain = 'deglimlachfabriek.github.io';
+  script.dataset.domain = 'beansi33.github.io';
   script.src = 'https://plausible.io/js/script.js';
   document.head.appendChild(script);
 }
@@ -109,8 +109,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     { title: 'Rust', text: 'Rust is productief: geef jezelf toestemming om niets te doen.' , tip: 'Neem 5 minuten stilte.'}
   ];
 
-  const dayIndex = (new Date()).getDate() % entries.length;
-  const entry = entries[dayIndex];
+  let entry = entries[(new Date()).getDate() % entries.length];
+  try {
+    const dailyUrl = new URL('../_data/daily.json', document.currentScript?.src || window.location.href).href;
+    const res = await fetch(dailyUrl, { cache: 'no-store' });
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.title && d.message) entry = { title: d.title, text: d.message, tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' };
+    }
+  } catch (e) { /* fallback entries blijven werken */ }
   if (dailyEl) {
     const html = `
       <article class="card">
@@ -124,6 +131,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (todayQuote) {
     todayQuote.textContent = entry.text;
   }
+
+  const shareText = encodeURIComponent(entry.title + ': ' + entry.text + ' — De Glimlachfabriek');
+  const shareUrl = encodeURIComponent(window.location.href);
+  const wa = document.getElementById('share-whatsapp');
+  if (wa) wa.href = 'https://wa.me/?text=' + shareText + '%20' + shareUrl;
+  const fb = document.getElementById('share-facebook');
+  if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl;
+  const copyBtn = document.getElementById('share-copy');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(entry.title + ': ' + entry.text + ' ' + window.location.href); copyBtn.textContent = 'Gekopieerd ✓'; }
+    catch (e) { copyBtn.textContent = 'Kopiëren lukte niet'; }
+  });
 
   window.handleContact = async function(e){
     e.preventDefault();

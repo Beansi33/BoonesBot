@@ -23,6 +23,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       mainNav.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
     }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
+    });
   }
 
   // Thema (alleen functionele lokale opslag, geen cookie)
@@ -49,21 +56,56 @@ document.addEventListener('DOMContentLoaded', async () => {
   // game.js de deelknoppen (share-whatsapp/share-copy) zelf.
   const isGamePage = !!document.getElementById('game-canvas');
   if (!isGamePage) {
+    // Zelfde 31 boodschappen en 03:33-rotatie (Europe/Brussels) als
+    // scripts/rotation_generate.mjs en de game: één bron van waarheid.
     const entries = [
-      { title: 'Hoopvolle start', text: 'Kies vandaag één klein ding dat je wél kunt doen. Die ene stap telt.', tip: 'Zet een timer van 10 minuten en begin.' },
-      { title: 'Verbinding', text: 'Een kort bericht aan een vriend kan iemands dag veranderen.', tip: 'Stuur één oprecht compliment.' },
-      { title: 'Adem', text: 'Adem driemaal diep in; voel de spanning zachtjes wegsmelten.', tip: 'Doe het nu — 3 diepe ademhalingen.' },
-      { title: 'Kleine gewoonten', text: 'Kleine gewoonten stapelen zich op tot grote veranderingen.', tip: 'Kies één gewoonte en begin morgen.' },
-      { title: 'Dankbaarheid', text: 'Schrijf één ding op waar je dankbaar voor bent.', tip: 'Hou het kort — één zin.' },
-      { title: 'Leren', text: 'Elke dag een klein nieuw ding leren houdt de geest fris.', tip: 'Lees 5 minuten over iets dat je interesseert.' },
-      { title: 'Rust', text: 'Rust is productief: geef jezelf toestemming om niets te doen.', tip: 'Neem 5 minuten stilte.' }
+      { title: 'Hoopvolle start', text: 'Kies vandaag één klein ding dat je wél kunt doen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Verbinding', text: 'Een kort bericht aan een vriend kan iemands dag veranderen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Adem', text: 'Adem driemaal diep in en geef jezelf rust.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Kleine stap', text: 'Je hoeft de hele trap niet te zien om de eerste trede te nemen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Dankbaarheid', text: 'Noem één ding waar je vandaag dankbaar voor bent, hoe klein ook.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Rust', text: 'Rust nemen is geen opgeven. Het is opladen om verder te kunnen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Moed', text: 'Moed is niet zonder angst zijn. Moed is toch beginnen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Glimlach', text: 'Deel vandaag één glimlach. Je weet nooit wie hem nodig heeft.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Vandaag', text: 'Gisteren is voorbij, morgen is nog niet hier. Vandaag telt.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Kracht', text: 'Je bent al door dagen geraakt waarvan je dacht dat het niet zou lukken.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Begin opnieuw', text: 'Opnieuw beginnen mag elke dag, ook vandaag, ook nu.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Luisteren', text: 'Echt luisteren is soms het mooiste cadeau dat je kunt geven.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Geduld', text: 'Groei gaat langzaam, maar langzaam is ook vooruit.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Licht', text: 'Zelfs een klein lichtje verandert een donkere kamer.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Zelfzorg', text: 'Zorg vandaag voor jezelf zoals je voor een goede vriend zou zorgen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Hoop', text: 'Hoop is een keuze die je elke ochtend opnieuw mag maken.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Samen', text: 'Samen dragen maakt elke last lichter.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Fouten', text: 'Een fout is geen einde. Het is informatie voor je volgende poging.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Stilte', text: 'Vijf minuten stilte kan meer zeggen dan een uur piekeren.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Vertrouwen', text: 'Vertrouw erop dat kleine stappen je ergens brengen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Vriendelijkheid', text: 'Vriendelijkheid kost niets en blijft het langst hangen.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Focus', text: 'Kies één ding voor vandaag en doe dat met aandacht.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Herstel', text: 'Herstellen is ook werken, alleen aan de binnenkant.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Trots', text: 'Wees trots op hoe ver je al gekomen bent, ook als niemand keek.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Nieuwsgierig', text: 'Stel vandaag één vraag waar je het antwoord nog niet op weet.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Grenzen', text: 'Nee zeggen tegen iets is ja zeggen tegen jezelf.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Warmte', text: 'Een warme groet kan een koude dag zachter maken.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Doorzetten', text: 'Stoppen mag even. Opgeven hoeft niet.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Eenvoud', text: 'Maak het vandaag eenvoudiger dan gisteren.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Betekenis', text: 'Betekenis zit vaak in de kleinste momenten van de dag.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' },
+      { title: 'Dromen Denken Doen', text: 'Droom het. Denk het uit. Doe vandaag de eerste stap.', tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' }
     ];
-    let entry = entries[new Date().getDate() % entries.length];
+    const routeDateFor = (now) => {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+      const p = {}; for (const x of parts) p[x.type] = x.value;
+      const d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
+      if (+p.hour < 3 || (+p.hour === 3 && +p.minute < 33)) d.setUTCDate(d.getUTCDate() - 1);
+      return d.toISOString().slice(0, 10);
+    };
+    const routeDate = routeDateFor(new Date());
+    const themeIndex = ((Math.floor((Date.parse(routeDate + 'T00:00:00Z') - Date.parse('2026-12-30T00:00:00Z')) / 86400000) % entries.length) + entries.length) % entries.length;
+    let entry = entries[themeIndex];
     try {
       const res = await fetch(siteUrl('_data/daily.json'), { cache: 'no-store' });
       if (res.ok) {
         const d = await res.json();
-        if (d && d.title && d.message) entry = { title: d.title, text: d.message, tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' };
+        if (d && d.title && d.message && d.date === routeDate) entry = { title: d.title, text: d.message, tip: 'Deel deze boodschap met iemand die ze vandaag kan gebruiken.' };
       }
     } catch (e) { /* fallback-boodschappen blijven werken, ook offline/file:// */ }
 

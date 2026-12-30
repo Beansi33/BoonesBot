@@ -643,3 +643,11 @@ label { overflow-wrap: anywhere; }
 }
 
 .brand-text { display: flex; flex-direction: column; }
+
+/* Header: nooit overlappen, menu wikkelt netjes */
+.header-inner { flex-wrap: wrap; padding-block: .5rem; }
+.brand { flex: 0 1 auto; min-width: 0; }
+.brand-text h1, .slogan { white-space: nowrap; }
+.main-nav { flex: 1 1 auto; }
+.main-nav ul { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 760px) { .main-nav ul { justify-content: flex-start; } .brand-text h1 { font-size: 1rem; } }
